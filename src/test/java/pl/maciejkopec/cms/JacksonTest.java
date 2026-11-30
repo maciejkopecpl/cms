@@ -2,31 +2,28 @@ package pl.maciejkopec.cms;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.junit.jupiter.MockitoExtension;
-import pl.maciejkopec.cms.configuration.JacksonConfiguration;
 import pl.maciejkopec.cms.data.MailTestData;
 import pl.maciejkopec.cms.domain.ModuleType;
 import pl.maciejkopec.cms.dto.Mail;
 import pl.maciejkopec.cms.dto.Module;
+import tools.jackson.databind.json.JsonMapper;
 
 @ExtendWith(MockitoExtension.class)
 public class JacksonTest {
 
-  private ObjectMapper objectMapper;
+  private JsonMapper objectMapper;
 
   @BeforeEach
   void setUp() {
-    final JacksonConfiguration jackson2ObjectMapperBuilder = new JacksonConfiguration();
-    objectMapper = jackson2ObjectMapperBuilder.jackson2ObjectMapperBuilder().build();
+    objectMapper = JsonMapper.builder().build();
   }
 
   @Test
-  void shouldSupportRecord() throws JsonProcessingException {
+  void shouldSupportRecord() {
     final var mail = MailTestData.valid();
     final var result = objectMapper.writeValueAsString(mail);
 
@@ -45,7 +42,7 @@ public class JacksonTest {
   }
 
   @Test
-  public void testSerialization() throws JsonProcessingException {
+  public void testSerialization() {
     final Module module = Module.builder()
             .id("test")
             .type(ModuleType.CONTACT_FORM)
@@ -63,11 +60,11 @@ public class JacksonTest {
             }
             """;
 
-    assertThat(serialized).isEqualToIgnoringWhitespace(expectedJson);
+    assertThat(objectMapper.readTree(serialized)).isEqualTo(objectMapper.readTree(expectedJson));
 
     final Module moduleDto = objectMapper.readValue(expectedJson, Module.class);
 
-    assertThat(moduleDto.getId()).isEqualTo("test");
+    assertThat(moduleDto).isEqualTo(module);
   }
 
 }

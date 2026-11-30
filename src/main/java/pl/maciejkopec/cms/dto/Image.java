@@ -1,6 +1,5 @@
 package pl.maciejkopec.cms.dto;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import lombok.Builder;
 import lombok.Value;
 import lombok.extern.jackson.Jacksonized;
