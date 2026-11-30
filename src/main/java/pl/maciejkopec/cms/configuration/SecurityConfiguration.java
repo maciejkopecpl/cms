@@ -11,6 +11,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.method.configuration.EnableReactiveMethodSecurity;
 import org.springframework.security.config.annotation.web.reactive.EnableWebFluxSecurity;
 import org.springframework.security.config.web.server.SecurityWebFiltersOrder;
@@ -40,18 +41,11 @@ public class SecurityConfiguration {
 
   @Bean
   public SecurityWebFilterChain securityWebFilterChain(final ServerHttpSecurity http) {
-    return http.csrf(CsrfSpec::disable).cors()
-        .and().csrf()
-        .disable().authorizeExchange()
-        .pathMatchers("/mailer")
-        .permitAll()
-        .and().authorizeExchange()
-        .pathMatchers("/actuator/health")
-        .permitAll()
-        .and().authorizeExchange()
-        .anyExchange()
-        .authenticated()
-        .and()
+    return http.csrf(CsrfSpec::disable)
+        .cors(Customizer.withDefaults())
+        .authorizeExchange(exchanges -> exchanges
+            .pathMatchers("/mailer", "/actuator/health").permitAll()
+            .anyExchange().authenticated())
         .addFilterAt(securityWebFilter(), SecurityWebFiltersOrder.AUTHORIZATION)
         .build();
   }

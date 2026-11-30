@@ -1,7 +1,6 @@
 spring:
-  data:
-    mongodb:
-      uri: mongodb://localhost/cms
+  mongodb:
+    uri: mongodb://localhost/cms
   mail:
     host: smtp.mailtrap.io
     port: 2525

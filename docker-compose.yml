@@ -17,7 +17,7 @@ services:
     env_file:
       - .env
     environment:
-      SPRING_DATA_MONGODB_URI: mongodb://cms-db/cms
+      SPRING_MONGODB_URI: mongodb://cms-db/cms
     networks:
       - backend
     ports:

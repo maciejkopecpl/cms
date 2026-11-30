@@ -1,7 +1,6 @@
 spring:
-  data:
-    mongodb:
-      port: 0 # use random value
+  mongodb:
+    port: 0 # use random value
   main:
     allow-bean-definition-overriding: true
   mail:
